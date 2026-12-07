@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  /* VahanRide Multi-Service Design System */
+  --vr-bg-primary: #ffffff;
+  --vr-bg-secondary: #f7f8fa;
+  --vr-text-primary: #171a1f;
+  --vr-text-secondary: #626b76;
+  --vr-brand-blue: #2457a6;
+  --vr-brand-blue-hover: #1b4382;
+  --vr-navy: #142b45;
+  --vr-border: #e7e9ed;
+  --vr-white: #ffffff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: var(--vr-text-primary);
+    background-color: var(--vr-bg-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--vr-text-primary);
+    background-color: var(--vr-bg-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-manrope), var(--font-inter), sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--vr-brand-blue);
+    outline-offset: 2px;
+  }
+}
+
+/* Accessible FAQ <details> accordion animation */
+.vr-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.vr-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vr-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.25s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+}
+
+.vr-accordion summary {
+  list-style: none;
+}
+
+.vr-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.vr-accordion summary .vr-chevron {
+  transition: transform 0.2s ease;
+}
+
+.vr-accordion details[open] > summary .vr-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vr-accordion summary .vr-chevron {
+    transition: none;
+  }
+}
